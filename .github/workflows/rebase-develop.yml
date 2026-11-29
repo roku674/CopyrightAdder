@@ -35,7 +35,9 @@ jobs:
         run: |
           set -euo pipefail
           if ! git ls-remote --exit-code --heads origin develop >/dev/null; then
-            echo "No develop branch on origin; nothing to sync."
+            # Release merges delete develop (delete-branch-on-merge is on by design); recreate it.
+            git push origin origin/master:refs/heads/develop
+            echo "Path: recreate (develop was deleted by the release merge, recreated from master)"
             exit 0
           fi
           git fetch origin develop:refs/remotes/origin/develop --force
